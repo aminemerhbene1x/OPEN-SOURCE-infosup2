@@ -1,8 +1,7 @@
 # Open Source Showcase
 
-## 👉 [[Cliquez ici pour ouvrir le site](https://aminemerhbene1x.github.io/OPEN-SOURCE-infosup2/)](https://github.com/aminemerhbene1x/OPEN-SOURCE-infosup2)
+⚠️ VEUILLEZ EXTRAIRE LES FICHIERS POUR QUE LE SITE FONCTIONNE ⚠️
 
-C’est la méthode la plus simple : rien à télécharger, rien à installer.
 
 ---
 
