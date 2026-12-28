@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Open Source Showcase: custom layer on top of the Tailwind CDN utilities.
+   Sections: base, surfaces, hero morph, matchups, arena, reduced motion.
+   ========================================================================== */
+:root{--ink:#07090F;--surf:#0E131F;--line:rgba(255,255,255,.09);--cy:#22D3EE;--em:#34D399;--ro:#F43F5E}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{background:var(--ink)}
+body{background:var(--ink);color:#E5E9F2;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.mono,code{font-family:'JetBrains Mono',ui-monospace,monospace}
+section[id]{scroll-margin-top:4rem}
+a:focus-visible,button:focus-visible,iframe:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ---------- scroll progress hairline ---------- */
+#progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--cy),var(--em))}
+
+/* ---------- surfaces, buttons, small bits ---------- */
+.glass{background:rgba(14,19,31,.88);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:.85rem;font-weight:600;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cy)}
+.btn svg{width:16px;height:16px}
+.btn-hot{border:0;color:#04121A;background:linear-gradient(90deg,var(--cy),var(--em));box-shadow:0 0 30px -8px var(--cy)}
+.nav-a{padding:.4rem .5rem;border-radius:999px;color:#94A3B8;transition:color .2s}
+.nav-a:hover{color:#fff}
+@media(min-width:640px){.nav-a{padding:.4rem .75rem}}
+.chip2{padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font:.74rem 'JetBrains Mono',monospace}
+.lk{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;font-size:.85rem;transition:border-color .2s}
+.lk:hover{border-color:var(--em)}
+.lk svg{width:14px;height:14px;flex:none}
+
+/* ---------- chapter 1: hero morph ---------- */
+.hero-h{font-size:clamp(2rem,5.4vw,4.6rem);line-height:1.03}
+.st{display:inline-grid}.st>*{grid-area:1/1}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em}
+.w>span{display:inline-block}
+.grad .w>span{background:linear-gradient(90deg,var(--cy),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 15%,transparent 70%);mask-image:radial-gradient(circle at 50% 45%,#000 15%,transparent 70%)}
+.px{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2;pointer-events:none}
+.px-a{width:40vw;height:40vw;left:-8vw;top:8vh;background:var(--cy)}
+.px-b{width:36vw;height:36vw;right:-6vw;bottom:-8vh;background:var(--em)}
+.stage{position:relative;width:min(86vw,44vh);aspect-ratio:1}
+@media(min-width:1024px){.stage{width:min(42vw,66vh)}}
+.core{position:absolute;inset:12% 12% 28%;overflow:hidden;border:1px solid rgba(244,63,94,.5);border-radius:20px;background:#0A0E18}
+.mods{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.mod{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;border:1px solid rgba(52,211,153,.6);border-radius:12px;background:rgba(52,211,153,.08);color:var(--em);font:600 .7rem 'JetBrains Mono',monospace}
+.mod svg{width:22px;height:22px}
+.ring{position:absolute;inset:0;border:1px solid var(--em);border-radius:20px;box-shadow:inset 0 0 40px -12px var(--em)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:#0B0F1A;border:1px solid rgba(244,63,94,.45)}
+.door.l{left:0;border-radius:20px 0 0 20px}.door.r{right:0;border-radius:0 20px 20px 0}
+.redact{position:absolute;inset:14px;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(148,163,184,.2) 0 6px,transparent 6px 16px)}
+.lock-c,.unlock-c{position:absolute;inset:0;display:grid;place-items:center;color:var(--ro)}
+.unlock-c{color:var(--em)}
+.lock-c svg,.unlock-c svg{width:30%;height:30%;filter:drop-shadow(0 0 16px currentColor)}
+.fee{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center}
+.fee-a,.fee-b{justify-self:center;padding:.3rem .8rem;border:1px solid;border-radius:999px;font:600 .75rem 'JetBrains Mono',monospace;white-space:nowrap}
+.fee-a{color:var(--ro);border-color:rgba(244,63,94,.5);background:rgba(244,63,94,.08)}
+.fee-b{color:var(--em);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.forks{position:absolute;left:0;right:0;bottom:0;width:100%;overflow:visible}
+.forks text{font:500 3.4px 'JetBrains Mono',monospace;fill:#94A3B8;stroke:none;text-anchor:middle}
+.mod,.fork,.fee-b,.cap-b,.unlock-c,.ring{opacity:0}                 /* revealed by the scrubbed timeline */
+#hero.static{height:auto!important}                                   /* reduced motion: show the open end state */
+#hero.static :is(.door,.lock-c,.fee-a,.cap-a){display:none}
+#hero.static :is(.mod,.fork,.fee-b,.cap-b,.ring){opacity:1}
+
+/* ---------- chapter 2: matchups ---------- */
+.match{--acc:var(--ro)}.match[data-mode=open]{--acc:var(--em)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border:1px solid var(--line);border-radius:999px;background:#0A0E18;--c0:var(--ro);--c1:var(--em)}
+.seg.game{--c0:#94A3B8;--c1:var(--cy)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--c0);transition:background .3s}
+.seg[data-s="1"] i{background:var(--c1)}
+.seg button{position:relative;padding:.5rem 1.1rem;border-radius:999px;font-size:.8rem;font-weight:600;color:#94A3B8;white-space:nowrap;transition:color .2s}
+.seg button[aria-pressed=true]{color:#04121A}
+.mock{border:1px solid var(--line);border-radius:16px;background:#0A0E18;box-shadow:0 0 60px -28px var(--acc);transition:box-shadow .4s}
+.bar-t{display:flex;align-items:center;gap:6px;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.bar-t>span{width:9px;height:9px;border-radius:50%;background:#334155}
+.chip{margin-left:auto;font-style:normal;font-size:.68rem;color:var(--acc)}
+.lay{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);font-size:.8rem}
+.lay b{width:28px;height:18px;border-radius:4px;background:linear-gradient(135deg,var(--acc),transparent 150%)}
+.lay em{margin-left:auto;font:.68rem 'JetBrains Mono',monospace;color:var(--acc)}
+.tl{position:relative}
+.trk{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.trk label{width:64px;font:.66rem 'JetBrains Mono',monospace;color:#94A3B8}
+.lane{position:relative;flex:1;height:30px;border-radius:8px;background:rgba(255,255,255,.03)}
+.clip{position:absolute;top:5px;bottom:5px;border-radius:6px;background:linear-gradient(90deg,var(--acc),transparent 170%);transform-origin:0 50%}
+.ph{position:absolute;top:0;bottom:0;left:72px;right:0;overflow:hidden;pointer-events:none}
+.ph b{position:absolute;inset:0;border-right:2px solid #fff}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.fill{display:block;height:100%;width:100%;border-radius:99px;background:var(--acc);transform-origin:0 50%;transition:background .4s}
+
+/* ---------- chapter 3: arena ---------- */
+#arena{position:relative}
+.glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.g0{box-shadow:0 0 0 1px #475569,0 0 50px -18px #64748B}
+.g1{opacity:0;box-shadow:0 0 0 1px var(--cy),0 0 70px -12px var(--cy),0 0 130px -24px #E879F9}
+#game{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0f19;overscroll-behavior:contain}
+#frameWrap:fullscreen{aspect-ratio:auto;max-height:none;border-radius:0}
+#badge{padding:.3rem .7rem;border:1px solid #475569;border-radius:999px;font-size:.7rem;color:#94A3B8;white-space:nowrap}
+#badge.neon{border-color:var(--cy);color:var(--cy);background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(232,121,249,.14))}
+.pillar{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700}
+.pillar svg{width:18px;height:18px;color:var(--cy)}
+.uc{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;font-size:.8rem;color:#94A3B8}
+.uc svg{width:18px;height:18px;flex:none;margin-top:2px}
+.uc b{display:block;color:#E5E9F2;font-size:.82rem}
+.uc.on{border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.05)}
+.uc.on svg{color:var(--cy)}
+.uc.off{opacity:.7}
+
+/* ---------- footer credits ---------- */
+.credits{position:relative;overflow:hidden;box-shadow:0 0 60px -30px var(--cy)}
+.credits::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--cy),var(--em),transparent)}
+.credits-names{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.9rem 0 1rem}
+.credits-names li{padding:.45rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#E5E9F2;font:600 .9rem 'Space Grotesk',sans-serif;transition:border-color .2s,transform .2s}
+.credits-names li:hover{border-color:var(--em);transform:translateY(-2px)}
+.credits-school{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;font-size:.8rem;color:#94A3B8}
+.credits-school>span:first-of-type{font-weight:700;color:var(--em)}
+.credits-school svg{width:16px;height:16px;color:var(--em)}
+
+/* ---------- language switcher + right-to-left (Arabic) ---------- */
+.seg{direction:ltr}                                                   /* pill maths assume buttons run left to right */
+.seg button{unicode-bidi:plaintext}
+.seg.lang{flex:none;grid-template-columns:repeat(3,1fr);padding:3px;margin-inline-start:.25rem;--c0:var(--cy);--c1:var(--cy)}
+.seg.lang i{top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:linear-gradient(90deg,var(--cy),var(--em))}
+.seg.lang button{padding:.3rem .55rem;font-size:.72rem;line-height:1.2}
+@media(min-width:640px){.seg.lang button{padding:.3rem .7rem}}
+.seg.lang button[lang=ar]{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.8rem}
+html[lang=ar] body{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif}
+html[lang=ar] :is(h1,h2,h3,h4){font-family:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;letter-spacing:0}  /* tracking breaks Arabic joins */
+html[lang=ar] .hero-h{line-height:1.25}
+html[lang=ar] :is(.mono,.chip2,.fee-a,.fee-b,.lay em,.trk label,#badge){font-family:'IBM Plex Sans Arabic','JetBrains Mono',monospace}
+.nav-a{white-space:nowrap}
+@media(max-width:639px){.seg:not(.lang) button{white-space:normal;line-height:1.25;padding-inline:.6rem}}   /* long FR/AR tab labels wrap instead of widening the page */
+.nav-s{display:none}@media(max-width:639px){.nav-l{display:none}.nav-s{display:inline}}   /* short nav labels on phones */
+@media(max-width:639px){nav[aria-label]{gap:0}.nav-a{padding:.4rem .32rem}.seg.lang button{padding:.25rem .36rem}}           /* phones: everything on one line */
+[dir=rtl] #progress{transform-origin:100% 50%}
+[dir=rtl] .fill{transform-origin:100% 50%}
+[dir=rtl] :is(.stage,.tl,.mods){direction:ltr}                         /* diagrams keep their drawn layout */
+.chip,.lay em{margin-left:0;margin-inline-start:auto}
+@media(min-width:1024px){[dir=rtl] .lg\:text-left{text-align:right}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

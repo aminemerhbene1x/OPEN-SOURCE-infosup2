@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open source: the blueprint, not the rent</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="A scrollytelling proof that open code can be inspected, forked and upgraded by anyone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Space Grotesk','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{ink:'#07090F',surf:'#0E131F',cy:'#22D3EE',em:'#34D399',ro:'#F43F5E'}}}}</script>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- Floating nav -->
+<nav class="fixed top-3 left-1/2 -translate-x-1/2 z-50 glass !rounded-full flex items-center gap-1 px-2 py-1.5 text-[11px] sm:text-sm max-w-[96vw]" data-i18n-attr="aria-label:nav.aria" aria-label="Quick jump">
+  <a href="#top" class="hidden sm:block font-display font-bold px-3">open<span class="text-em">/</span>src</a>
+  <a href="#comparisons" class="nav-a"><span class="nav-l" data-i18n="nav.comparisons">Comparisons</span><span class="nav-s" data-i18n="nav.comparisons.s"></span></a>
+  <a href="#live-fork" class="nav-a"><span class="nav-l" data-i18n="nav.fork">Live Game Fork</span><span class="nav-s" data-i18n="nav.fork.s"></span></a>
+  <a href="#built" class="nav-a"><span class="nav-l" data-i18n="nav.built">How It's Built</span><span class="nav-s" data-i18n="nav.built.s"></span></a>
+  <!-- EDIT LINK HERE: this site's GitHub repo -->
+  <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank" rel="noopener" class="btn btn-hot !py-1.5 !px-3" aria-label="GitHub repo"><i data-lucide="git-fork"></i><span class="hidden sm:inline">GitHub</span></a>
+  <div id="langSwitch" class="seg lang" data-s="0" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Language"><i></i><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="ar" lang="ar" aria-pressed="false">ع</button></div>
+</nav>
+
+<div id="top"></div>
+
+<!-- ============ Chapter 1: hero + scroll morph (sticky stage, scrubbed by app.js) ============ -->
+<section id="hero" style="height:260vh" data-i18n-attr="aria-label:hero.aria" aria-label="Locked versus open software">
+  <div class="sticky top-0 h-[100svh] overflow-hidden flex flex-col lg:flex-row items-center justify-center gap-5 lg:gap-14 px-5 pt-20 pb-6">
+    <div class="grid-bg"></div><div class="px px-a"></div><div class="px px-b"></div>
+
+    <div class="relative z-10 max-w-xl text-center lg:text-left">
+      <p class="mono text-xs mb-3"><span class="st"><span class="cap-a text-ro" data-i18n="hero.capA">Locked: a proprietary black box</span><span class="cap-b text-em" data-i18n="hero.capB">Open: readable, forkable, yours</span></span></p>
+      <h1 class="font-display font-bold hero-h">
+        <span data-split data-i18n="hero.h1a" class="block text-slate-300">Closed software rents you tools.</span>
+        <span data-split data-i18n="hero.h1b" class="block grad">Open source hands you the blueprint.</span>
+      </h1>
+      <p class="hidden sm:block mt-5 text-slate-400 max-w-md mx-auto lg:mx-0" data-i18n="hero.lead">Proprietary apps charge monthly rent and hide the walls. Open code can be read, forked and upgraded by anyone. Scroll to watch the lock come off.</p>
+      <p class="mono text-xs text-slate-400 mt-6 motion-safe:animate-bounce" data-i18n="hero.scroll">scroll ↓</p>
+    </div>
+
+    <!-- Schematic: black box → open architecture -->
+    <div class="stage shrink-0" role="img" data-i18n-attr="aria-label:hero.stage" aria-label="A locked black box opens into exposed modules with fork branches">
+      <div class="fee"><span class="st"><span class="fee-a"><b data-i18n="hero.fee">$22.99/mo</b> · <span id="tick">$0.00</span> <span data-i18n="hero.in3">in 3 yrs</span></span><span class="fee-b" data-i18n="hero.free">$0 / Yours Forever</span></span></div>
+      <div class="core">
+        <div class="mods">
+          <div class="mod"><i data-lucide="cpu"></i>core/</div>
+          <div class="mod"><i data-lucide="layers"></i>render/</div>
+          <div class="mod"><i data-lucide="package"></i>plugins/</div>
+          <div class="mod"><i data-lucide="code"></i>ui/</div>
+        </div>
+        <div class="ring"></div>
+        <div class="door l"><span class="redact"></span></div>
+        <div class="door r"><span class="redact"></span></div>
+        <div class="lock-c"><i data-lucide="lock"></i></div>
+        <div class="unlock-c"><i data-lucide="unlock"></i></div>
+      </div>
+      <svg class="forks" viewBox="0 0 100 28" fill="none" stroke="#34D399" stroke-width=".5" aria-hidden="true">
+        <g class="fork"><path d="M50 0V6C50 12 18 10 18 18"/><circle cx="18" cy="20" r="2" fill="#34D399"/><text x="18" y="27">your-fork</text></g>
+        <g class="fork"><path d="M50 0V18"/><circle cx="50" cy="20" r="2" fill="#34D399"/><text x="50" y="27">ai-fork</text></g>
+        <g class="fork"><path d="M50 0V6C50 12 82 10 82 18"/><circle cx="82" cy="20" r="2" fill="#34D399"/><text x="82" y="27">community</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Chapter 2: comparisons ============ -->
+<section id="comparisons" class="max-w-6xl mx-auto px-5 py-24 md:py-32">
+  <div data-reveal class="max-w-2xl mb-12">
+    <p class="mono text-sm text-cy" data-i18n="ch2">Chapter 2</p>
+    <h2 class="font-display font-bold text-4xl md:text-6xl mt-2" data-i18n="cmp.title">Same craft. Different deal.</h2>
+    <p class="text-slate-400 mt-4" data-i18n="cmp.lead">Flip each switch to swap the proprietary experience for its open-source counterpart. Cost is 36 months at the $22.99 list price; the other bars are editorial ratings, not benchmarks.</p>
+  </div>
+
+  <div class="space-y-10">
+
+    <!-- Matchup 1: Photoshop vs PhotoCraft -->
+    <article id="ps" class="match glass p-5 md:p-8" data-mode="pro" data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h3 class="font-display font-bold text-2xl md:text-4xl">Adobe Photoshop <span class="text-slate-400" data-i18n="vs">vs</span> PhotoCraft</h3>
+        <div class="seg" data-s="0" role="group" data-i18n-attr="aria-label:seg.aria" aria-label="Choose edition"><i></i><button aria-pressed="true" data-i18n="seg.pro">Proprietary</button><button aria-pressed="false" data-i18n="seg.open">Open Source</button></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6 mt-6">
+        <div class="mock">
+          <div class="bar-t"><span></span><span></span><span></span><em class="chip mono" data-i18n-pro="ps.chip.pro" data-i18n-open="ps.chip.open" data-pro="Photoshop, cloud-tethered, $22.99/mo" data-open="PhotoCraft, Rust, local + WebAssembly">Photoshop, cloud-tethered, $22.99/mo</em></div>
+          <div class="p-4 space-y-2">
+            <div class="lay pop"><b></b><span data-i18n="ps.l1">Background</span><em data-i18n-pro="ps.l1.pro" data-i18n-open="ps.l1.open" data-pro="synced to the cloud" data-open="on your disk">synced to the cloud</em></div>
+            <div class="lay pop"><b></b><span data-i18n="ps.l2">Subject mask</span><em data-i18n-pro="ps.l2.pro" data-i18n-open="ps.l2.open" data-pro="closed format" data-open="open format">closed format</em></div>
+            <div class="lay pop"><b></b><span data-i18n="ps.l3">Filters and plugins</span><em data-i18n-pro="ps.l3.pro" data-i18n-open="ps.l3.open" data-pro="vendor-approved" data-open="fork them">vendor-approved</em></div>
+            <div class="lay pop"><b></b><span data-i18n="ps.l4">Export</span><em data-i18n-pro="ps.l4.pro" data-i18n-open="ps.l4.open" data-pro="license check" data-open="no strings">license check</em></div>
+          </div>
+          <p class="px-4 pb-4 text-sm text-slate-400" data-i18n-pro="ps.desc.pro" data-i18n-open="ps.desc.open" data-pro="A closed binary: you can run it, never read it, and the meter runs every month." data-open="A clean-room Rust core you can read, build and extend, locally or in a browser tab via WebAssembly.">A closed binary: you can run it, never read it, and the meter runs every month.</p>
+        </div>
+        <ul class="space-y-5 self-center">
+          <li class="row" data-vp="827.64" data-vo="0" data-wp="100" data-wo="2" data-pre="$" data-dec="2" data-suf=""><div class="flex justify-between text-sm mb-2"><span data-i18n="row.cost">Cost over 3 years</span><b class="val mono">$827.64</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="10" data-vo="100" data-wp="10" data-wo="100" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.own">Ownership</span><b class="val mono">10%</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="25" data-vo="95" data-wp="25" data-wo="95" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.ext">Extensibility</span><b class="val mono">25%</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="5" data-vo="100" data-wp="5" data-wo="100" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.trans">Transparency</span><b class="val mono">5%</b></div><div class="track"><i class="fill"></i></div></li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <!-- EDIT LINK HERE: PhotoCraft GitHub repo (paste the exact repo URL) -->
+        <a class="btn" href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"><i data-lucide="git-fork"></i><span data-i18n="ps.gh">Explore PhotoCraft on GitHub</span></a>
+        <!-- EDIT LINK HERE: PhotoCraft live WebAssembly browser demo -->
+        <a class="btn btn-hot" href="./photocraft/index.html" target="_blank" rel="noopener"><i data-lucide="zap"></i><span data-i18n="ps.demo">Launch WebAssembly Demo</span></a>
+      </div>
+    </article>
+
+    <!-- Matchup 2: After Effects vs EffectCraft -->
+    <article id="ae" class="match glass p-5 md:p-8" data-mode="pro" data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h3 class="font-display font-bold text-2xl md:text-4xl">Adobe After Effects <span class="text-slate-400" data-i18n="vs">vs</span> EffectCraft</h3>
+        <div class="seg" data-s="0" role="group" data-i18n-attr="aria-label:seg.aria" aria-label="Choose edition"><i></i><button aria-pressed="true" data-i18n="seg.pro">Proprietary</button><button aria-pressed="false" data-i18n="seg.open">Open Source</button></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6 mt-6">
+        <div class="mock">
+          <div class="bar-t"><span></span><span></span><span></span><em class="chip mono" data-i18n-pro="ae.chip.pro" data-i18n-open="ae.chip.open" data-pro="After Effects, closed plugins, $22.99/mo" data-open="EffectCraft, Rust compositor, open plugins">After Effects, closed plugins, $22.99/mo</em></div>
+          <div class="p-4">
+            <div class="tl">
+              <div class="trk"><label data-i18n="ae.t1">titles</label><div class="lane"><i class="clip pop" style="left:4%;width:34%"></i><i class="clip pop" style="left:46%;width:26%"></i></div></div>
+              <div class="trk"><label data-i18n="ae.t2">shapes</label><div class="lane"><i class="clip pop" style="left:14%;width:48%"></i></div></div>
+              <div class="trk"><label data-i18n="ae.t3">effects</label><div class="lane"><i class="clip pop" style="left:30%;width:22%"></i><i class="clip pop" style="left:70%;width:24%"></i></div></div>
+              <div class="trk"><label data-i18n="ae.t4">footage</label><div class="lane"><i class="clip pop" style="left:0;width:88%"></i></div></div>
+              <div class="ph"><b></b></div>
+            </div>
+            <p class="mono text-xs mt-3" style="color:var(--acc)" data-i18n-pro="ae.render.pro" data-i18n-open="ae.render.open" data-pro="Render: 1 thread. Plugins: vendor-only." data-open="Render: all cores and GPU. Plugins: open API.">Render: 1 thread. Plugins: vendor-only.</p>
+          </div>
+          <p class="px-4 pb-4 text-sm text-slate-400" data-i18n-pro="ae.desc.pro" data-i18n-open="ae.desc.open" data-pro="Legacy single-threaded bottlenecks and closed plugins, billed monthly." data-open="A Rust compositor built for modern hardware, with a workflow you can inspect end to end.">Legacy single-threaded bottlenecks and closed plugins, billed monthly.</p>
+        </div>
+        <ul class="space-y-5 self-center">
+          <li class="row" data-vp="827.64" data-vo="0" data-wp="100" data-wo="2" data-pre="$" data-dec="2" data-suf=""><div class="flex justify-between text-sm mb-2"><span data-i18n="row.cost">Cost over 3 years</span><b class="val mono">$827.64</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="10" data-vo="100" data-wp="10" data-wo="100" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.own">Ownership</span><b class="val mono">10%</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="30" data-vo="95" data-wp="30" data-wo="95" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.ext">Extensibility</span><b class="val mono">30%</b></div><div class="track"><i class="fill"></i></div></li>
+          <li class="row" data-vp="5" data-vo="100" data-wp="5" data-wo="100" data-pre="" data-dec="0" data-suf="%"><div class="flex justify-between text-sm mb-2"><span data-i18n="row.trans">Transparency</span><b class="val mono">5%</b></div><div class="track"><i class="fill"></i></div></li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <!-- EDIT LINK HERE: EffectCraft GitHub repo (paste the exact repo URL) -->
+        <a class="btn btn-hot" href="https://github.com/storytold/effectcraft" target="_blank" rel="noopener"><i data-lucide="git-fork"></i><span data-i18n="ae.gh">Explore EffectCraft on GitHub</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ Chapter 3: live proof (Hextris original vs AI fork) ============ -->
+<section id="live-fork" class="max-w-6xl mx-auto px-5 py-24 md:py-32">
+  <div data-reveal class="max-w-2xl mb-10">
+    <p class="mono text-sm text-cy" data-i18n="ch3">Chapter 3</p>
+    <h2 class="font-display font-bold text-4xl md:text-6xl mt-2" data-i18n="ch3.title">Fork it. Upgrade it. Play it.</h2>
+    <p class="text-slate-400 mt-4" data-i18n="ch3.lead">One open codebase, two builds. Switch tabs and play both. The fork exists because the license allows it.</p>
+  </div>
+
+  <div class="grid xl:grid-cols-[1.35fr_1fr] gap-6 items-start">
+    <div id="arena" class="glass p-3 md:p-4" data-reveal>
+      <div class="glow g0"></div><div class="glow g1"></div>
+      <div class="relative flex flex-wrap items-center justify-between gap-3">
+        <div id="gameTabs" class="seg game" data-s="0" role="group" data-i18n-attr="aria-label:game.aria" aria-label="Game version"><i></i><button aria-pressed="true" data-i18n="game.orig">Original Hextris</button><button aria-pressed="false" data-i18n="game.fork">AI-Modified Fork</button></div>
+        <span id="badge" class="mono">Upstream, GPLv3</span>
+      </div>
+      <div id="frameWrap" class="relative mt-3 overflow-hidden rounded-xl bg-black aspect-square md:aspect-[4/3] w-full max-h-[80vh]">
+        <iframe id="game" title="Hextris game" allow="fullscreen; autoplay" tabindex="0"></iframe>
+        <!-- Shown by app.js when the local game folder is missing -->
+        <div id="setup" class="hidden absolute inset-0 z-10 bg-surf overflow-auto">
+          <div class="min-h-full grid place-items-center p-6 text-center">
+            <div class="max-w-sm">
+              <i data-lucide="folder-open" class="mx-auto text-cy w-10 h-10 mb-3"></i>
+              <h4 class="font-display font-bold text-lg" data-i18n="setup.title">Game files not found yet</h4>
+              <p class="text-sm text-slate-400 mt-2"><span data-i18n="setup.expects">This tab expects</span> <code id="needPath" class="text-cy" dir="ltr"></code></p>
+              <p class="text-xs text-slate-400 mt-3 leading-relaxed" data-i18n-html="setup.help">Clone <code>github.com/Hextris/hextris</code>, copy its files into that folder so <code>index.html</code> sits directly inside, then refresh. Put the AI fork in <code>./games/hextris-modified/</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="relative flex flex-wrap items-center gap-2 mt-3">
+        <button id="restart" class="btn"><i data-lucide="rotate-ccw"></i><span data-i18n="btn.restart">Restart Game</span></button>
+        <button id="focus" class="btn"><i data-lucide="keyboard"></i><span data-i18n="btn.focus">Focus Keyboard</span></button>
+        <button id="full" class="btn"><i data-lucide="maximize"></i><span data-i18n="btn.full">Fullscreen</span></button>
+      </div>
+      <p class="relative text-xs text-slate-400 mt-3" data-i18n="game.hint">Click the game or press Focus Keyboard, then use ← → to rotate. The page won’t scroll while you play.</p>
+    </div>
+
+    <aside id="upgrades" class="glass p-5 md:p-6" data-reveal>
+      <h3 id="upTitle" class="font-display font-bold text-2xl">What upstream ships</h3>
+      <div id="upCards" class="mt-5 space-y-5"><!-- rendered by app.js --></div>
+      <p class="text-xs text-slate-400 leading-relaxed mt-6 pt-4 border-t border-white/10" data-i18n-html="up.credit">
+        Credit: <!-- EDIT LINK HERE: upstream Hextris repo --><a class="text-cy underline" href="https://github.com/Hextris/hextris" target="_blank" rel="noopener">Hextris/hextris</a>, licensed <b>GPLv3</b>. That license lets anyone run, study, modify and redistribute the code, as long as the fork stays GPLv3 and its source stays open. That’s what makes this upgrade legal.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Chapter 4: how this site was built (bento) ============ -->
+<section id="built" class="max-w-6xl mx-auto px-5 py-24 md:py-32">
+  <div data-reveal class="max-w-2xl mb-10">
+    <p class="mono text-sm text-cy" data-i18n="ch4">Chapter 4</p>
+    <h2 class="font-display font-bold text-4xl md:text-6xl mt-2" data-i18n="ch4.title">The open-source receipt</h2>
+  </div>
+  <div class="grid md:grid-cols-6 gap-4" data-reveal>
+    <div class="glass p-6 md:col-span-4">
+      <i data-lucide="package" class="text-cy mb-3"></i>
+      <h3 class="font-display font-bold text-xl" data-i18n="stack.t">Open-source stack</h3>
+      <p class="text-sm text-slate-400 mt-2" data-i18n="stack.p">Plain static files. No bundler, no lock-in.</p>
+      <div class="flex flex-wrap gap-2 mt-4"><span class="chip2">HTML5</span><span class="chip2">Vanilla JS</span><span class="chip2">Tailwind CSS</span><span class="chip2">GSAP</span><span class="chip2">Lucide Icons</span></div>
+    </div>
+    <div class="glass p-6 md:col-span-2">
+      <i data-lucide="brain" class="text-em mb-3"></i>
+      <h3 class="font-display font-bold text-xl" data-i18n="ai.t">AI-assisted workflow</h3>
+      <p class="text-sm text-slate-400 mt-2" data-i18n="ai.p">This showcase and the Hextris fork were built with AI-assisted code modification, using local open-weights models such as Qwen 2.5 Coder.</p>
+    </div>
+    <div class="glass p-6 md:col-span-2">
+      <i data-lucide="git-fork" class="text-cy mb-3"></i>
+      <h3 class="font-display font-bold text-xl" data-i18n="repos.t">Featured repositories</h3>
+      <div class="space-y-2 mt-4">
+        <!-- EDIT LINK HERE: Hextris upstream repo -->
+        <a class="lk" href="https://github.com/Hextris/hextris" target="_blank" rel="noopener">Hextris/hextris <i data-lucide="external-link"></i></a>
+        <!-- EDIT LINK HERE: PhotoCraft GitHub repo -->
+        <a class="lk" href="https://github.com/search?q=PhotoCraft+rust+photoshop" target="_blank" rel="noopener"><span data-i18n="lk.pc">PhotoCraft on GitHub</span> <i data-lucide="external-link"></i></a>
+        <!-- EDIT LINK HERE: PhotoCraft WebAssembly demo -->
+        <a class="lk" href="https://github.com/search?q=PhotoCraft+wasm+demo" target="_blank" rel="noopener"><span data-i18n="lk.demo">PhotoCraft WASM demo</span> <i data-lucide="external-link"></i></a>
+        <!-- EDIT LINK HERE: EffectCraft GitHub repo -->
+        <a class="lk" href="https://github.com/search?q=EffectCraft+rust+compositor" target="_blank" rel="noopener"><span data-i18n="lk.ec">EffectCraft on GitHub</span> <i data-lucide="external-link"></i></a>
+      </div>
+    </div>
+    <div class="glass p-6 md:col-span-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <i data-lucide="rocket" class="text-em mb-3"></i>
+        <h3 class="font-display font-bold text-xl" data-i18n="deploy.t">Free deployment and source code</h3>
+        <p class="text-sm text-slate-400 mt-2 max-w-md" data-i18n-html="deploy.p">The whole site runs as static files on GitHub Pages for <b class="text-em mono">$0</b>, with relative paths and no build step. Read every line, then make it yours.</p>
+      </div>
+      <!-- EDIT LINK HERE: this site's GitHub repo -->
+      <a class="btn btn-hot shrink-0 justify-center" href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank" rel="noopener"><i data-lucide="git-fork"></i><span data-i18n="deploy.btn">Inspect &amp; Fork Source on GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-xs text-slate-400 pb-12 px-5">
+  <!-- Team credits: names alphabetical, kept in Latin script in every language -->
+  <div id="credits" class="glass credits max-w-3xl mx-auto mb-8 px-6 py-6 md:px-8" data-reveal>
+    <p class="mono text-xs text-cy" data-i18n="credits.label">Made by</p>
+    <ul class="credits-names" dir="ltr">
+      <li>Ahmed Ben Ayed</li><li>Amine Merhbene</li><li>Rayen Zaabi</li><li>Salma Ben Mrad</li>
+    </ul>
+    <p class="credits-school"><i data-lucide="graduation-cap"></i><span dir="ltr">ISI Ariana</span><span class="text-slate-500" aria-hidden="true">·</span><span data-i18n="credits.school">Higher Institute of Computer Science of Ariana</span></p>
+  </div>
+  <span data-i18n="footer.note">Hextris belongs to its authors and is used under GPLv3. Prices are list prices at the time of writing.</span></footer>
+
+<script src="./i18n.js"></script>   <!-- first, so a returning FR/AR visitor never sees an English, left-to-right flash -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="./app.js"></script>
+<script src="./audio.js"></script>
+</body>
+</html>
