@@ -1,0 +1,131 @@
+/*  Hextris mods: styles for everything in mods/. GPLv3, see ../LICENSE.md.
+ *  Theme colours arrive as CSS variables set by themes.js; the defaults below are Classic Hextris.
+ */
+:root {
+	--hm-accent: #3498db; --hm-accent2: #e74c3c; --hm-on-accent: #ffffff;
+	--hm-panel: #ffffff; --hm-line: #bdc3c7; --hm-text: #2c3e50; --hm-dim: #7f8c8d;
+	--hm-pill: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%);
+}
+
+/* Screen shake moves the canvas, so it must not be smoothed by the game's "transition: all".
+   Game over: hold the sharp frame for a beat (shake + bloom) before the canvas dims. */
+#canvas { transition: opacity 0.25s ease; }
+#canvas.blur { transition: opacity 0.5s ease 0.45s; }
+
+/* The original start, pause and game-over screens carry share buttons and app-store badges for the
+   paid mobile apps. Hidden (not removed) so the game's own layout maths is unchanged.
+   #HIGHSCORE was a duplicate label that only stayed invisible because it was light-on-light. */
+#buttonCont, #HIGHSCORE { visibility: hidden !important; }
+
+/* Existing round buttons get a glow ring on the dark themes. */
+html:not([data-hm-theme="classic"]) #pauseBtn,
+html:not([data-hm-theme="classic"]) #restartBtn,
+html:not([data-hm-theme="classic"]) #openSideBar { filter: drop-shadow(0 0 7px var(--hm-accent)); }
+
+/* Game text that was hard-coded dark: follow the theme everywhere except Classic. */
+html:not([data-hm-theme="classic"]) .overlay,
+html:not([data-hm-theme="classic"]) #container,
+html:not([data-hm-theme="classic"]) #helpScreen,
+html:not([data-hm-theme="classic"]) #inst_main_body,
+html:not([data-hm-theme="classic"]) #currentHighScore { color: var(--hm-text); }
+html:not([data-hm-theme="classic"]) #highScoreInGameTextHeader { color: var(--hm-dim); }
+html:not([data-hm-theme="classic"]) #inst_main_body > hr { background-color: var(--hm-dim); color: var(--hm-dim); }
+html:not([data-hm-theme="classic"]) #inst_main_body a { color: var(--hm-accent); }
+#hm-gonote { font-size: 15px; color: var(--hm-accent2); margin: -6px 0 10px; }
+
+/* ---------- HUD frame ---------- */
+.hm-ui { position: fixed; inset: 0; z-index: 100000000; pointer-events: none; font-family: Exo, sans-serif; color: var(--hm-text); }
+.hm-ui [hidden] { display: none !important; }
+.hm-ui button { font-family: Exo, sans-serif; }
+
+.hm-tr { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+/* Order, not DOM order: the drawer opens directly under its own button and nothing else moves. */
+#hm-theme { order: 1; } #hm-auto { order: 2; } #hm-rules-btn { order: 3; } .hm-tr .hm-panel { order: 4; }
+.hm-bl { position: absolute; left: 96px; bottom: 14px; display: none; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+#hm-hud[data-state="1"] .hm-bl, #hm-hud[data-state="-1"] .hm-bl { display: flex; }   /* playing or paused */
+
+/* ---------- hexagon-ended pill buttons ---------- */
+.hm-btn { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 17px; border: 0;
+	background: var(--hm-line); color: var(--hm-text); font: 600 13px/1 Exo, sans-serif; cursor: pointer;
+	clip-path: var(--hm-pill); pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.hm-btn::before { content: ""; position: absolute; inset: 1px; background: var(--hm-panel); clip-path: var(--hm-pill); }
+.hm-btn > * { position: relative; }
+.hm-btn:hover, .hm-btn:focus-visible { background: var(--hm-accent); outline: none; }
+.hm-btn.hm-on, .hm-btn[aria-expanded="true"] { background: var(--hm-accent); }
+.hm-btn.hm-dirty { background: var(--hm-accent2); }
+.hm-sw { display: inline-flex; gap: 3px; }
+.hm-sw i { display: block; width: 7px; height: 13px; transform: skewX(-14deg); }
+.hm-dot { width: 8px; height: 8px; background: var(--hm-dim); transform: rotate(45deg); }
+.hm-on .hm-dot { background: var(--hm-accent); box-shadow: 0 0 8px var(--hm-accent); }
+.hm-chev { transition: transform 0.15s; }
+[aria-expanded="true"] .hm-chev { transform: rotate(180deg); }
+
+/* ---------- Mod rules drawer ---------- */
+.hm-panel { width: 256px; box-sizing: border-box; padding: 14px 16px 12px; background: var(--hm-panel); border: 1px solid var(--hm-line);
+	border-radius: 4px; font-size: 13px; pointer-events: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.hm-panel-h { margin: 0 0 4px; font-weight: 600; }
+.hm-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px; margin: 12px 0; }
+.hm-row output { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hm-row input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--hm-accent); }
+.hm-switchrow { margin: 12px 0 10px; }
+.hm-switch { position: relative; width: 38px; height: 20px; padding: 0; border: 1px solid var(--hm-line); border-radius: 10px; background: transparent; cursor: pointer; }
+.hm-switch i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--hm-dim); transition: transform 0.15s; }
+.hm-switch[aria-checked="true"] { border-color: var(--hm-accent); }
+.hm-switch[aria-checked="true"] i { transform: translateX(18px); background: var(--hm-accent); }
+.hm-switch:focus-visible, .hm-link:focus-visible, .hm-seg button:focus-visible, .hm-slow:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+.hm-panel-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--hm-dim); }
+.hm-link { padding: 0; border: 0; background: none; color: var(--hm-accent); font-weight: 600; font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+/* ---------- bottom-left: practice tag, combo chip, slow-mo ---------- */
+.hm-practice { padding: 5px 10px; font-size: 12px; background: var(--hm-panel); border-left: 3px solid var(--hm-accent2); }
+.hm-combo { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 6px 14px 8px 12px; background: var(--hm-panel); border-left: 3px solid var(--hm-accent); }
+.hm-combo b { font-size: 24px; font-weight: 700; color: var(--hm-accent); font-variant-numeric: tabular-nums; }
+.hm-combo span { font-size: 12px; color: var(--hm-dim); }
+.hm-combo i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.hm-combo u { display: block; height: 100%; background: var(--hm-accent); text-decoration: none; transition: width 0.1s linear; }
+
+.hm-slow { display: flex; flex-direction: column; gap: 7px; width: 176px; box-sizing: border-box; padding: 8px 12px 10px; text-align: left;
+	background: var(--hm-panel); border: 1px solid var(--hm-line); border-radius: 4px; color: var(--hm-text); font: 600 13px Exo, sans-serif;
+	cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.hm-sl-top { display: flex; justify-content: space-between; align-items: center; }
+.hm-slow kbd { padding: 1px 6px; border: 1px solid var(--hm-line); border-radius: 3px; color: var(--hm-dim); font: 600 11px Exo, sans-serif; }
+.hm-bar { position: relative; display: block; height: 10px; overflow: hidden; background: rgba(127, 127, 127, 0.25);
+	clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.hm-bar i { display: block; height: 100%; width: 0; background: var(--hm-accent); }
+.hm-slow[data-s="ready"] .hm-bar i { background: linear-gradient(90deg, var(--hm-accent), var(--hm-accent2)); }
+.hm-bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--hm-panel) calc(10% - 1px) 10%); }
+.hm-slow[data-s="ready"] { border-color: var(--hm-accent); animation: hm-pulse 1.2s ease-in-out infinite; }
+.hm-slow[data-s="active"] { border-color: #00e5ff; }
+.hm-slow[data-s="active"] .hm-bar i { background: #00e5ff; }
+.hm-nope { animation: hm-nope 0.35s; }
+@keyframes hm-pulse { 50% { box-shadow: 0 0 14px 1px var(--hm-accent); } }
+@keyframes hm-nope { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+/* ---------- difficulty selector on the start overlay ---------- */
+.hm-diff { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; pointer-events: auto; }
+.hm-seg { display: inline-flex; overflow: hidden; background: var(--hm-panel); border: 1px solid var(--hm-line); border-radius: 4px; }
+.hm-seg button { padding: 9px 20px; border: 0; background: transparent; color: var(--hm-text); font: 600 14px Exo, sans-serif; cursor: pointer; }
+.hm-seg button + button { border-left: 1px solid var(--hm-line); }
+.hm-seg button[aria-checked="true"] { background: var(--hm-accent); color: var(--hm-on-accent); }
+.hm-diff-note { font-size: 13px; color: var(--hm-text); opacity: 0.8; }
+
+/* ---------- slow-mo vignette (DOM overlay, so it never shakes) ---------- */
+#hm-vignette { position: fixed; inset: 0; z-index: 2999; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+	background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 229, 255, 0.2) 100%);
+	box-shadow: inset 0 0 110px 12px rgba(0, 229, 255, 0.34); }
+#hm-vignette.on { opacity: 1; }
+
+@media (max-width: 520px) {
+	.hm-btn { padding: 0 13px; font-size: 12px; }
+	#hm-theme .hm-lbl { display: none; }
+	.hm-bl { left: 84px; }
+	.hm-slow { width: 150px; }
+	.hm-panel { width: 232px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hm-slow[data-s="ready"], .hm-nope { animation: none; }
+	#hm-vignette, .hm-chev, .hm-switch i { transition: none; }
+}
+
+/* No Space key on a touch screen. */
+@media (pointer: coarse) { .hm-slow kbd { display: none; } }
